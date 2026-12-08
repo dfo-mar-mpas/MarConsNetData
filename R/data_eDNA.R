@@ -261,15 +261,29 @@ data_eDNA <- function(token=NULL) {
 
 
 
-        df <- data.frame(ID= HIT_IDs,
-                         date= as.Date(rep(NA, length(HIT_IDs))),
-                         latitude=NA,
-                         longitude=NA,
-                         species_richness=NA,
-                         method=NA,
-                         location=NA,
-                         species=NA,
-                         detections=NA)
+        # df <- data.frame(ID= HIT_IDs,
+        #                  date= as.Date(rep(NA, length(HIT_IDs))),
+        #                  latitude=NA,
+        #                  longitude=NA,
+        #                  species_richness=NA,
+        #                  method=NA,
+        #                  location=NA,
+        #                  species=NA,
+        #                  detections=NA)
+
+        df <- data.frame(
+          ID = HIT_IDs,
+          cruise = rep(names(grouped)[i], length(HIT_IDs)),
+          date = as.Date(rep(NA, length(HIT_IDs))),
+          latitude = NA,
+          longitude = NA,
+          species_richness = NA,
+          method = NA,
+          location = NA,
+          species = NA,
+          detections = NA
+        )
+
 
         if (names(grouped[i]) == "2025RVsurvey") {
           df$location <- metadata$MPA[which(metadata$materialSampleID %in% HIT_IDs)]
